@@ -940,9 +940,9 @@ func morir() -> void:
 
         if randf() < probabilidad_tecomate:
 
-            sistema_drops.crear_objeto("tecomate_espiritus", 1, posicion_drop)
+            sistema_drops.crear_objeto("tecomate_espiritus_legendario", 1, posicion_drop)
 
-            print("¡TECOMATE DE LOS ESPÍRITUS GENERADO!")
+            print("¡TECOMATE DE LOS ESPÍRITUS LEGENDARIO GENERADO!")
 
         if randf() < probabilidad_carta:
 

@@ -1,20 +1,20 @@
-[gd_scene format=3 uid="uid://bt1mx3xu1hgcf"]
+[gd_scene load_steps=29 format=3 uid="uid://bt1mx3xu1hgcf"]
 
 [ext_resource type="Script" uid="uid://dxu1mow51cy64" path="res://CipitioLegendario.gd" id="1_7uc5s"]
 [ext_resource type="Script" uid="uid://d0qkxc03o7kep" path="res://SistemaDrops.gd" id="2_tbfvk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7uc5s"]
-albedo_color = Color(0.1882353, 0.27058825, 0.16862746, 1)
+albedo_color = Color(0.188235, 0.270588, 0.168627, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_j115u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbfvk"]
-albedo_color = Color(0.38039216, 0.4509804, 0.29411766, 1)
+albedo_color = Color(0.380392, 0.45098, 0.294118, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_e5ioe"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aej15"]
-albedo_color = Color(0.6117647, 0.4745098, 0.23529412, 1)
+albedo_color = Color(0.611765, 0.47451, 0.235294, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_whuy3"]
 
@@ -23,54 +23,54 @@ radius = 0.9
 height = 3.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eaagd"]
-albedo_color = Color(0.827451, 0.18431373, 0.18431373, 1)
+albedo_color = Color(0.827451, 0.184314, 0.184314, 1)
 emission_enabled = true
-emission = Color(0.827451, 0.18431373, 0.18431373, 1)
+emission = Color(0.827451, 0.184314, 0.184314, 1)
 emission_energy_multiplier = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_j115u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cghda"]
-albedo_color = Color(0.827451, 0.18431373, 0.18431373, 1)
+albedo_color = Color(0.827451, 0.184314, 0.184314, 1)
 emission_enabled = true
-emission = Color(0.827451, 0.18431373, 0.18431373, 1)
+emission = Color(0.827451, 0.184314, 0.184314, 1)
 emission_energy_multiplier = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_whuy3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hiy5x"]
-albedo_color = Color(0.1882353, 0.27058825, 0.16862746, 1)
+albedo_color = Color(0.188235, 0.270588, 0.168627, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7uc5s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rb7ls"]
-albedo_color = Color(0.1882353, 0.27058825, 0.16862746, 1)
+albedo_color = Color(0.188235, 0.270588, 0.168627, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_tbfvk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80tn5"]
-albedo_color = Color(0.1882353, 0.27058825, 0.16862746, 1)
+albedo_color = Color(0.188235, 0.270588, 0.168627, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_aej15"]
 radius = 0.35
 height = 1.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ab6dc"]
-albedo_color = Color(0.14901961, 0.23921569, 0.15686275, 1)
+albedo_color = Color(0.14902, 0.239216, 0.156863, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_e5ioe"]
 radius = 0.3
 height = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_toffb"]
-albedo_color = Color(0.1882353, 0.27058825, 0.16862746, 1)
+albedo_color = Color(0.188235, 0.270588, 0.168627, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_whuy3"]
 radius = 0.35
 height = 1.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwfqj"]
-albedo_color = Color(0.14901961, 0.23921569, 0.15686275, 1)
+albedo_color = Color(0.14902, 0.239216, 0.156863, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whuy3"]
 shading_mode = 0
@@ -89,81 +89,81 @@ billboard_mode = 1
 [sub_resource type="BoxMesh" id="BoxMesh_whuy3"]
 size = Vector3(2.3, 0.1, 0.06)
 
-[node name="CipitioLegendario" type="CharacterBody3D" unique_id=1947435142]
+[node name="CipitioLegendario" type="CharacterBody3D"]
 script = ExtResource("1_7uc5s")
 
-[node name="Cuerpo" type="MeshInstance3D" parent="." unique_id=441239813]
+[node name="Cuerpo" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.8, 0)
 material_override = SubResource("StandardMaterial3D_7uc5s")
 mesh = SubResource("CapsuleMesh_j115u")
 
-[node name="Cabeza" type="MeshInstance3D" parent="." unique_id=351260229]
+[node name="Cabeza" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 3.1, 0)
 material_override = SubResource("StandardMaterial3D_tbfvk")
 mesh = SubResource("SphereMesh_e5ioe")
 
-[node name="Sombrero" type="MeshInstance3D" parent="." unique_id=2105889881]
+[node name="Sombrero" type="MeshInstance3D" parent="."]
 transform = Transform3D(2.3, 0, 0, 0, 0.2, 0, 0, 0, 2.3, 0, 3.75, 0)
 material_override = SubResource("StandardMaterial3D_aej15")
 mesh = SubResource("CylinderMesh_whuy3")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=197774798]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 shape = SubResource("CapsuleShape3D_hvlbp")
 
-[node name="VidaLabel" type="Label3D" parent="." unique_id=654246105]
+[node name="VidaLabel" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.15, 0)
 billboard = 1
 text = "CIPITÍO LEGENDARIO"
 
-[node name="OjoIzquierdo" type="MeshInstance3D" parent="." unique_id=1915311589]
+[node name="OjoIzquierdo" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, -0.25, 3.15, -0.55)
 material_override = SubResource("StandardMaterial3D_eaagd")
 mesh = SubResource("SphereMesh_j115u")
 
-[node name="OjoDerecho" type="MeshInstance3D" parent="." unique_id=1797728014]
+[node name="OjoDerecho" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0.25, 3.15, -0.55)
 material_override = SubResource("StandardMaterial3D_cghda")
 mesh = SubResource("SphereMesh_whuy3")
 
-[node name="BrazoIzquierdo" type="MeshInstance3D" parent="." unique_id=1080695523]
-transform = Transform3D(0.31720772, 0.35922554, 0, -0.14791639, 0.7703616, 0, 0, 0, 0.35, -0.95, 1.6, 0)
+[node name="BrazoIzquierdo" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.317208, 0.359226, 0, -0.147916, 0.770362, 0, 0, 0, 0.35, -0.95, 1.6, 0)
 material_override = SubResource("StandardMaterial3D_hiy5x")
 mesh = SubResource("CapsuleMesh_7uc5s")
 
-[node name="BrazoDerecho" type="MeshInstance3D" parent="." unique_id=501272472]
-transform = Transform3D(0.31720772, -0.35922554, 0, 0.14791639, 0.7703616, 0, 0, 0, 0.35, 0.95, 1.6, 0)
+[node name="BrazoDerecho" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.317208, -0.359226, 0, 0.147916, 0.770362, 0, 0, 0, 0.35, 0.95, 1.6, 0)
 material_override = SubResource("StandardMaterial3D_rb7ls")
 mesh = SubResource("CapsuleMesh_tbfvk")
 
-[node name="PiernaIzquierda" type="MeshInstance3D" parent="." unique_id=1430986214]
+[node name="PiernaIzquierda" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.6, 0, 0, 0, 0.8, 0, 0, 0, 0.6, -0.45, 0.35, 0)
 material_override = SubResource("StandardMaterial3D_80tn5")
 mesh = SubResource("CapsuleMesh_aej15")
 
-[node name="PieIzquierdo" type="MeshInstance3D" parent="PiernaIzquierda" unique_id=1820780785]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.38, 0.28)
+[node name="PieIzquierdo" type="MeshInstance3D" parent="PiernaIzquierda"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -0.38, 0.28)
 material_override = SubResource("StandardMaterial3D_ab6dc")
 mesh = SubResource("CapsuleMesh_e5ioe")
 
-[node name="PiernaDerecha" type="MeshInstance3D" parent="." unique_id=1396487630]
+[node name="PiernaDerecha" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.6, 0, 0, 0, 0.8, 0, 0, 0, 0.6, 0.45, 0.35, 0)
 material_override = SubResource("StandardMaterial3D_toffb")
 mesh = SubResource("CapsuleMesh_whuy3")
 
-[node name="PieDerecho" type="MeshInstance3D" parent="PiernaDerecha" unique_id=379529056]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.38, 0.28)
+[node name="PieDerecho" type="MeshInstance3D" parent="PiernaDerecha"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -0.38, 0.28)
 material_override = SubResource("StandardMaterial3D_pwfqj")
 mesh = SubResource("CapsuleMesh_e5ioe")
 
-[node name="BarraVidaFondo" type="MeshInstance3D" parent="." unique_id=1367905222]
+[node name="BarraVidaFondo" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, 0)
 mesh = SubResource("BoxMesh_j115u")
 
-[node name="BarraVidaRelleno" type="MeshInstance3D" parent="." unique_id=551157868]
+[node name="BarraVidaRelleno" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, 0.04)
 material_override = SubResource("StandardMaterial3D_excdm")
 mesh = SubResource("BoxMesh_whuy3")
 
-[node name="SistemaDrops" type="Node" parent="." unique_id=574641164]
+[node name="SistemaDrops" type="Node" parent="."]
 script = ExtResource("2_tbfvk")

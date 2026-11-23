@@ -10,6 +10,7 @@ signal progreso_cadejo_actualizado(nivel: int, xp: int, guardado: bool)
 const COSTO_CENIZA_CIPITIO: int = 100
 const ID_CARTA_CENIZA: String = "carta_ceniza_cipitio"
 const ID_TECOMATE_ESPIRITUS: String = "tecomate_espiritus"
+const ID_TECOMATE_LEGENDARIO: String = "tecomate_espiritus_legendario"
 var nombre: String = ""
 var pais: String = ""
 var region: String = ""
@@ -24,7 +25,8 @@ var catalogo_objetos: Dictionary = {
     "sombrero_cipitio": {"nombre": "Sombrero legendario del Cipitío", "tipo": "Equipamiento", "rareza": "Legendario", "descripcion": "Un sombrero que contiene poderes sobrenaturales.", "icono": ""},
     "corazon_cipitio": {"nombre": "Corazón del Cipitío", "tipo": "Material", "rareza": "Legendario", "descripcion": "Corazón mágico obtenido al derrotar al Cipitío Legendario.", "icono": "res://iconos/corazon_cipitio.png"},
     "ceniza_ancestral": {"nombre": "Ceniza ancestral", "tipo": "Material", "rareza": "Legendario", "descripcion": "Ceniza sobrenatural concentrada del Cipitío Legendario.", "icono": "res://iconos/ceniza_ancestral.png"},
-    "tecomate_espiritus": {"nombre": "Tecomate de los Espíritus", "tipo": "Equipamiento", "rareza": "Legendario", "descripcion": "Recipiente encantado que permitirá capturar e invocar compañeros.", "icono": "res://iconos/tecomate_espiritus.png"},
+    "tecomate_espiritus": {"nombre": "Tecomate de los Espíritus", "tipo": "Equipamiento", "rareza": "Común", "descripcion": "Obtenido del Cadejo Blanco. Permite invocar al compañero vinculado.", "icono": "res://iconos/tecomate_espiritus.png"},
+    "tecomate_espiritus_legendario": {"nombre": "Tecomate de los Espíritus Legendario", "tipo": "Equipamiento", "rareza": "Legendario", "descripcion": "Reliquia obtenida del Cipitío Legendario. Sus poderes adicionales se descubrirán durante la aventura.", "icono": "res://iconos/tecomate_espiritus_legendario.png"},
     "guantes_reforzados": {"nombre": "Guantes Reforzados", "tipo": "Equipamiento", "rareza": "Raro", "descripcion": "Guantes de prueba para comprobar que cada par conserva su carta. Defensa inicial: +5. Una ranura.", "icono": "res://iconos/guantes_aventurero.svg"},
     "guantes_aventurero": {"nombre": "Guantes del Aventurero", "tipo": "Equipamiento", "rareza": "Común", "descripcion": "Guantes iniciales. Defensa inicial: +2. Incluyen una ranura para cartas mágicas.", "icono": "res://iconos/guantes_aventurero.svg"},
     "carta_ceniza_cipitio": {"nombre": "Carta: Ceniza del Cipitío", "tipo": "Carta", "rareza": "Legendario", "descripcion": "Consume 100 cenizas ancestrales para desbloquear su habilidad. La carta se conserva y después podrás equiparla en tus guantes.", "icono": "res://iconos/carta_ceniza_cipitio_icono.png"}
@@ -96,7 +98,8 @@ func obtener_defensa_guantes_puestos() -> int:
 # =========================================================
 # TECOMATE DE LOS ESPÍRITUS / BASE DE COMPAÑEROS
 # =========================================================
-var tecomate_equipado: bool = false
+var tecomate_equipado: bool = false # Compatibilidad con scripts y partidas anteriores.
+var id_tecomate_equipado: String = ""
 var companeros_desbloqueados: Dictionary = {}
 var companero_activo: String = ""
 # Progreso del Cadejo Blanco guardado de forma independiente en disco.
@@ -232,39 +235,50 @@ func recibir_xp_cadejo_blanco(cantidad: int) -> void:
         xp_cadejo_blanco = 0
     print("CADEJO BLANCO NIVEL ", nivel_cadejo_blanco, " | XP: ", xp_cadejo_blanco, "/", xp_necesaria_cadejo_blanco())
     guardar_progreso_cadejo_blanco()
+func es_tecomate(id_objeto: String) -> bool:
+    return id_objeto == ID_TECOMATE_ESPIRITUS or id_objeto == ID_TECOMATE_LEGENDARIO
+
 func tiene_tecomate_espiritus() -> bool:
-    return tiene_objeto(ID_TECOMATE_ESPIRITUS)
+    # Conserva el nombre de esta función para los scripts existentes.
+    return tiene_objeto(ID_TECOMATE_ESPIRITUS) or tiene_objeto(ID_TECOMATE_LEGENDARIO)
+
+func obtener_tecomate_equipado() -> String:
+    if tecomate_equipado and es_tecomate(id_tecomate_equipado) and tiene_objeto(id_tecomate_equipado):
+        return id_tecomate_equipado
+    return ""
+
 func tecomate_esta_equipado() -> bool:
-    return tecomate_equipado and tiene_tecomate_espiritus()
-func equipar_tecomate() -> bool:
-    if not tiene_tecomate_espiritus():
-        print("NO PUEDES EQUIPAR EL TECOMATE: no está en el inventario.")
+    return obtener_tecomate_equipado() != ""
+
+func equipar_tecomate(id_objeto: String = ID_TECOMATE_ESPIRITUS) -> bool:
+    if not es_tecomate(id_objeto) or not tiene_objeto(id_objeto):
+        print("NO PUEDES EQUIPAR EL TECOMATE: no está en el inventario: ", id_objeto)
         return false
-    if tecomate_esta_equipado():
-        print("TECOMATE DE LOS ESPÍRITUS: ya está equipado.")
+    if obtener_tecomate_equipado() == id_objeto:
         return true
+    id_tecomate_equipado = id_objeto
     tecomate_equipado = true
     equipamiento_actualizado.emit()
     inventario_actualizado.emit()
     tecomate_actualizado.emit()
-    print("==============================")
-    print("TECOMATE DE LOS ESPÍRITUS EQUIPADO")
-    print("Preparado para capturar e invocar compañeros.")
-    print("==============================")
+    print("TECOMATE EQUIPADO: ", str(catalogo_objetos[id_objeto]["nombre"]))
     guardar_inventario_equipamiento()
     return true
+
 func desequipar_tecomate() -> bool:
     if not tecomate_equipado:
         return false
     tecomate_equipado = false
+    id_tecomate_equipado = ""
     companero_activo = ""
     equipamiento_actualizado.emit()
     inventario_actualizado.emit()
     tecomate_actualizado.emit()
     companero_actualizado.emit("")
-    print("TECOMATE DE LOS ESPÍRITUS DESEQUIPADO")
+    print("TECOMATE DESEQUIPADO")
     guardar_inventario_equipamiento()
     return true
+
 func companero_esta_desbloqueado(id_companero: String) -> bool:
     return bool(companeros_desbloqueados.get(id_companero, false))
 func desbloquear_companero(id_companero: String) -> bool:
@@ -359,6 +373,7 @@ func guardar_inventario_equipamiento() -> void:
         "atributos_guantes": atributos_guantes.duplicate(true),
         "cartas_por_guantes": cartas_por_guantes.duplicate(true),
         "tecomate_equipado": tecomate_equipado,
+        "id_tecomate_equipado": obtener_tecomate_equipado(),
         "companeros_desbloqueados": companeros_desbloqueados.duplicate(true)
     }
     var archivo: FileAccess = FileAccess.open(ARCHIVO_INVENTARIO, FileAccess.WRITE)
@@ -410,11 +425,25 @@ func cargar_inventario_equipamiento() -> void:
         guantes_puestos = ""
     if not tiene_objeto(guantes_seleccionados):
         guantes_seleccionados = guantes_puestos
-    tecomate_equipado = bool(datos.get("tecomate_equipado", false)) and tiene_tecomate_espiritus()
+    # Migración: las partidas antiguas solo tenían el booleano del tecomate normal.
+    var id_guardado: String = str(datos.get("id_tecomate_equipado", ""))
+    if not datos.has("id_tecomate_equipado") and bool(datos.get("tecomate_equipado", false)):
+        id_guardado = ID_TECOMATE_ESPIRITUS
+    if es_tecomate(id_guardado) and tiene_objeto(id_guardado):
+        id_tecomate_equipado = id_guardado
+        tecomate_equipado = true
+    else:
+        id_tecomate_equipado = ""
+        tecomate_equipado = false
     if datos.get("companeros_desbloqueados") is Dictionary:
         companeros_desbloqueados = datos["companeros_desbloqueados"].duplicate(true)
     # Una invocación activa no se reanuda automáticamente al cargar.
     companero_activo = ""
+    # Sincroniza metadatos antiguos con el catálogo nuevo sin tocar cantidades.
+    for id_objeto in [ID_TECOMATE_ESPIRITUS, ID_TECOMATE_LEGENDARIO]:
+        if inventario.has(id_objeto):
+            for clave in ["nombre", "tipo", "rareza", "descripcion", "icono"]:
+                inventario[id_objeto][clave] = catalogo_objetos[id_objeto][clave]
     fragmentos_esencia = obtener_cantidad_objeto("fragmento_esencia")
     print("INVENTARIO CARGADO | Guantes: ", guantes_puestos, " | Tecomate: ", tecomate_equipado)
 func _ready() -> void:
@@ -487,8 +516,9 @@ func consumir_objeto(id_objeto: String, cantidad: int = 1) -> bool:
     inventario[id_objeto]["cantidad"] -= cantidad
     if id_objeto == "fragmento_esencia":
         fragmentos_esencia = obtener_cantidad_objeto("fragmento_esencia")
-    if id_objeto == ID_TECOMATE_ESPIRITUS and obtener_cantidad_objeto(ID_TECOMATE_ESPIRITUS) <= 0:
+    if id_objeto == id_tecomate_equipado and obtener_cantidad_objeto(id_objeto) <= 0:
         tecomate_equipado = false
+        id_tecomate_equipado = ""
         companero_activo = ""
         tecomate_actualizado.emit()
         companero_actualizado.emit("")

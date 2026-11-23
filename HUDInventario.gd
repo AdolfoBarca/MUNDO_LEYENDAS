@@ -533,7 +533,9 @@ func actualizar_inventario() -> void:
         # =================================================
         var slot = SLOT_INVENTARIO.instantiate()
         grid_objetos.add_child(slot)
-        slot.configurar(objeto)
+        var datos_slot: Dictionary = objeto.duplicate(true)
+        datos_slot["id"] = str(id_objeto)
+        slot.configurar(datos_slot)
         slot.objeto_seleccionado.connect(mostrar_detalles)
 # =========================================================
 # COMPROBAR FILTRO
@@ -878,32 +880,48 @@ func mostrar_detalles(objeto: Dictionary) -> void:
             boton_equipar_carta.visible = DatosJugador.carta_esta_desbloqueada(id_carta) and DatosJugador.tiene_objeto(id_carta)
             boton_equipar_carta.disabled = not DatosJugador.puede_equipar_carta(id_carta, id_guantes)
             boton_equipar_carta.text = "Equipar Ceniza del Cipitío aquí"
-    if nombre_detalle.text == "Tecomate de los Espíritus":
+    # Los dos Tecomates comparten el mismo botón, pero se equipan por ID.
+    var id_tecomate: String = str(objeto_detalle_actual.get("id", ""))
+    if not DatosJugador.es_tecomate(id_tecomate):
+        for candidato in [DatosJugador.ID_TECOMATE_ESPIRITUS, DatosJugador.ID_TECOMATE_LEGENDARIO]:
+            if nombre_detalle.text == str(DatosJugador.catalogo_objetos[candidato].get("nombre", "")):
+                id_tecomate = candidato
+                break
+    if DatosJugador.es_tecomate(id_tecomate):
+        objeto_detalle_actual["id"] = id_tecomate
         texto += "\n\nOBJETO ESPECIAL: RECIPIENTE DE ESPÍRITUS"
-        texto += "\nFunción: permite vincular e invocar compañeros."
         texto += "\nEl Tecomate no se consume al utilizarlo."
+        if id_tecomate == DatosJugador.ID_TECOMATE_ESPIRITUS:
+            texto += "\nFunción: permite vincular e invocar compañeros."
+        else:
+            texto += "\nReliquia legendaria: poderes adicionales aún por descubrir."
         boton_tecomate.visible = true
-        if DatosJugador.tecomate_esta_equipado():
+        var equipado: String = DatosJugador.obtener_tecomate_equipado()
+        if equipado == id_tecomate:
             texto += "\n\nESTADO: EQUIPADO"
-            texto += "\nPreparado para usar compañeros."
             boton_tecomate.text = "Desequipar Tecomate"
             boton_tecomate.disabled = false
             informacion_detalle.add_theme_color_override("font_color", Color("#C9A7FF"))
         else:
             texto += "\n\nESTADO: GUARDADO EN INVENTARIO"
             boton_tecomate.text = "Equipar Tecomate"
-            boton_tecomate.disabled = not DatosJugador.tiene_tecomate_espiritus()
+            boton_tecomate.disabled = not DatosJugador.tiene_objeto(id_tecomate)
     informacion_detalle.text = texto
     capa_detalles.visible = true
     if scroll_detalles != null:
         scroll_detalles.scroll_vertical = 0
         scroll_detalles.scroll_horizontal = 0
 func alternar_tecomate() -> void:
-    if DatosJugador.tecomate_esta_equipado():
+    var id_objeto: String = str(objeto_detalle_actual.get("id", ""))
+    if not DatosJugador.es_tecomate(id_objeto):
+        return
+    if DatosJugador.obtener_tecomate_equipado() == id_objeto:
         DatosJugador.desequipar_tecomate()
     else:
-        DatosJugador.equipar_tecomate()
-    mostrar_detalles(DatosJugador.obtener_objeto(DatosJugador.ID_TECOMATE_ESPIRITUS))
+        DatosJugador.equipar_tecomate(id_objeto)
+    var datos: Dictionary = DatosJugador.obtener_objeto(id_objeto)
+    datos["id"] = id_objeto
+    mostrar_detalles(datos)
 func cambiar_zoom(cambio: float) -> void:
     establecer_zoom(zoom_detalle + cambio)
 func establecer_zoom(nuevo_zoom: float) -> void:

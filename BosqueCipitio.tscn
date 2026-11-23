@@ -13,7 +13,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4nkgc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8whyg"]
-albedo_color = Color(0.14117648, 0.2901961, 0.4509804, 1)
+albedo_color = Color(0.141176, 0.290196, 0.45098, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dsagx"]
 
@@ -29,107 +29,107 @@ size = Vector3(1.5, 1.5, 2)
 [sub_resource type="SphereShape3D" id="SphereShape3D_4ut1j"]
 radius = 3.0
 
-[node name="BosqueCipitio" type="Node3D" unique_id=170418784]
+[node name="BosqueCipitio" type="Node3D" unique_id=1542357805]
 script = ExtResource("1_q5s55")
 
-[node name="Heroe" type="CharacterBody3D" parent="." unique_id=598350122 groups=["heroe"]]
+[node name="Heroe" type="CharacterBody3D" parent="." unique_id=345293691 groups=["heroe"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 40)
 script = ExtResource("2_wr3ut")
 
-[node name="Cuerpo" type="MeshInstance3D" parent="Heroe" unique_id=2147222209]
+[node name="Cuerpo" type="MeshInstance3D" parent="Heroe" unique_id=1228865315]
 mesh = SubResource("CapsuleMesh_4nkgc")
 surface_material_override/0 = SubResource("StandardMaterial3D_8whyg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Heroe" unique_id=325498947]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Heroe" unique_id=1696136332]
 shape = SubResource("CapsuleShape3D_dsagx")
 
-[node name="AreaAtaque" type="Area3D" parent="Heroe" unique_id=1010711000]
+[node name="AreaAtaque" type="Area3D" parent="Heroe" unique_id=495743209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Heroe/AreaAtaque" unique_id=925449756]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Heroe/AreaAtaque" unique_id=595102338]
 shape = SubResource("BoxShape3D_yojx1")
 
-[node name="Cabeza" type="MeshInstance3D" parent="Heroe" unique_id=1218141408]
+[node name="Cabeza" type="MeshInstance3D" parent="Heroe" unique_id=563693200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 mesh = SubResource("SphereMesh_8vj5y")
 surface_material_override/0 = ExtResource("3_4ut1j")
 
-[node name="BrazoIzquierdo" type="MeshInstance3D" parent="Heroe" unique_id=83933960]
+[node name="BrazoIzquierdo" type="MeshInstance3D" parent="Heroe" unique_id=1300907108]
 transform = Transform3D(0.35, 0, 0, 0, 0.7, 0, 0, 0, 0.35, -0.65, 0.45, 0)
 mesh = SubResource("CapsuleMesh_s53te")
 surface_material_override/0 = ExtResource("3_4ut1j")
 
-[node name="BrazoDerecho" type="MeshInstance3D" parent="Heroe" unique_id=2128842693]
+[node name="BrazoDerecho" type="MeshInstance3D" parent="Heroe" unique_id=375603827]
 transform = Transform3D(0.35, 0, 0, 0, 0.7, 0, 0, 0, 0.35, 0.65, 0.45, 0)
 mesh = SubResource("CapsuleMesh_s53te")
 surface_material_override/0 = ExtResource("3_4ut1j")
 
-[node name="PiernaIzquierda" type="MeshInstance3D" parent="Heroe" unique_id=661157205]
+[node name="PiernaIzquierda" type="MeshInstance3D" parent="Heroe" unique_id=2035565560]
 transform = Transform3D(0.4, 0, 0, 0, 0.65, 0, 0, 0, 0.4, -0.27, -0.85, 0)
 mesh = SubResource("CapsuleMesh_cuu33")
 surface_material_override/0 = ExtResource("4_q7ad5")
 
-[node name="PiernaDerecha" type="MeshInstance3D" parent="Heroe" unique_id=260707546]
+[node name="PiernaDerecha" type="MeshInstance3D" parent="Heroe" unique_id=714809340]
 transform = Transform3D(0.4, 0, 0, 0, 0.65, 0, 0, 0, 0.4, 0.27, -0.85, 0)
 mesh = SubResource("CapsuleMesh_cuu33")
 surface_material_override/0 = ExtResource("4_q7ad5")
 
-[node name="NombreHeroe" type="Label3D" parent="Heroe" unique_id=209727319]
+[node name="NombreHeroe" type="Label3D" parent="Heroe" unique_id=1438854908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 billboard = 1
 outline_size = 6
 
-[node name="Camara" type="Camera3D" parent="." unique_id=2031174738]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8, 5)
+[node name="Camara" type="Camera3D" parent="." unique_id=874332182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8, 5)
 current = true
 script = ExtResource("5_0nubu")
 
-[node name="Interfaz" type="CanvasLayer" parent="." unique_id=1350885661]
+[node name="Interfaz" type="CanvasLayer" parent="." unique_id=238509070]
 
-[node name="BarraVida" type="ProgressBar" parent="Interfaz" unique_id=856812654]
+[node name="BarraVida" type="ProgressBar" parent="Interfaz" unique_id=388512409]
 offset_left = 30.0
 offset_top = 45.0
 offset_right = 280.0
 offset_bottom = 75.0
 value = 100.0
 
-[node name="TextoVida" type="Label" parent="Interfaz" unique_id=602367426]
+[node name="TextoVida" type="Label" parent="Interfaz" unique_id=1695013454]
 offset_left = 30.0
 offset_top = 20.0
 offset_right = 70.0
 offset_bottom = 43.0
 
-[node name="TextoNivel" type="Label" parent="Interfaz" unique_id=1999654562]
+[node name="TextoNivel" type="Label" parent="Interfaz" unique_id=17418882]
 offset_left = 30.0
 offset_top = 85.0
 offset_right = 70.0
 offset_bottom = 108.0
 
-[node name="TextoExperiencia" type="Label" parent="Interfaz" unique_id=1745666277]
+[node name="TextoExperiencia" type="Label" parent="Interfaz" unique_id=1238435440]
 offset_left = 30.0
 offset_top = 110.0
 offset_right = 70.0
 offset_bottom = 133.0
 
-[node name="BarraExperiencia" type="ProgressBar" parent="Interfaz" unique_id=822688927]
+[node name="BarraExperiencia" type="ProgressBar" parent="Interfaz" unique_id=1773432660]
 offset_left = 30.0
 offset_top = 135.0
 offset_right = 280.0
 offset_bottom = 162.0
 
-[node name="TextoDerrota" type="Label" parent="Interfaz" unique_id=354716303]
+[node name="TextoDerrota" type="Label" parent="Interfaz" unique_id=2047621870]
 visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 text = "HAS SIDO DERROTADO"
 
-[node name="PuntoRespawn" type="Marker3D" parent="." unique_id=436642509]
+[node name="PuntoRespawn" type="Marker3D" parent="." unique_id=1304209147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 43)
 
-[node name="HUDInventario" type="CanvasLayer" parent="." unique_id=2119749119]
+[node name="HUDInventario" type="CanvasLayer" parent="." unique_id=1200743033]
 script = ExtResource("6_71d4f")
 
-[node name="PanelInventario" type="Panel" parent="HUDInventario" unique_id=1920226659]
+[node name="PanelInventario" type="Panel" parent="HUDInventario" unique_id=1205942935]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -140,7 +140,7 @@ offset_bottom = 630.0
 grow_horizontal = 0
 metadata/_edit_use_anchors_ = true
 
-[node name="TituloInventario" type="Label" parent="HUDInventario/PanelInventario" unique_id=1499287857]
+[node name="TituloInventario" type="Label" parent="HUDInventario/PanelInventario" unique_id=188897897]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 10.0
@@ -148,7 +148,7 @@ offset_right = 112.0
 offset_bottom = 33.0
 text = "INVENTARIO"
 
-[node name="FragmentosLabel" type="Label" parent="HUDInventario/PanelInventario" unique_id=1714739957]
+[node name="FragmentosLabel" type="Label" parent="HUDInventario/PanelInventario" unique_id=1179359155]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 45.0
@@ -156,7 +156,7 @@ offset_right = 211.0
 offset_bottom = 68.0
 text = "Fragmentos de esencia: 0"
 
-[node name="BotonCerrar" type="Button" parent="HUDInventario/PanelInventario" unique_id=2079775289]
+[node name="BotonCerrar" type="Button" parent="HUDInventario/PanelInventario" unique_id=742704039]
 layout_mode = 0
 offset_left = 950.0
 offset_top = 10.0
@@ -164,75 +164,76 @@ offset_right = 990.0
 offset_bottom = 50.0
 text = "X"
 
-[node name="Pestanas" type="HBoxContainer" parent="HUDInventario/PanelInventario" unique_id=1338082099]
+[node name="Pestanas" type="HBoxContainer" parent="HUDInventario/PanelInventario" unique_id=451271641]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 65.0
 offset_right = 970.0
 offset_bottom = 115.0
 
-[node name="BotonTodos" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=999519837]
+[node name="BotonTodos" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=489449809]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "TODOS"
 
-[node name="BotonMateriales" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=1460306457]
+[node name="BotonMateriales" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=452824996]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "MATERIALES"
 
-[node name="BotonConsumibles" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=1967484528]
+[node name="BotonConsumibles" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=1304298599]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CONSUMIBLES"
 
-[node name="BotonEquipo" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=965543711]
+[node name="BotonEquipo" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=862441974]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "EQUIPO"
 
-[node name="BotonLegendarios" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=1221993346]
+[node name="BotonLegendarios" type="Button" parent="HUDInventario/PanelInventario/Pestanas" unique_id=392915874]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "LEGENDARIOS"
 
-[node name="ScrollObjetos" type="ScrollContainer" parent="HUDInventario/PanelInventario" unique_id=1802661606]
+[node name="ScrollObjetos" type="ScrollContainer" parent="HUDInventario/PanelInventario" unique_id=983777807]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 130.0
 offset_right = 970.0
 offset_bottom = 560.0
 
-[node name="GridObjetos" type="GridContainer" parent="HUDInventario/PanelInventario/ScrollObjetos" unique_id=978679148]
+[node name="GridObjetos" type="GridContainer" parent="HUDInventario/PanelInventario/ScrollObjetos" unique_id=932352713]
 layout_mode = 2
 columns = 3
 
-[node name="PanelObjetosObtenidos" type="PanelContainer" parent="HUDInventario" unique_id=1330236574]
+[node name="PanelObjetosObtenidos" type="PanelContainer" parent="HUDInventario" unique_id=1734942002]
 offset_left = 30.0
 offset_top = 430.0
 offset_right = 420.0
 offset_bottom = 610.0
 
-[node name="ListaObjetos" type="VBoxContainer" parent="HUDInventario/PanelObjetosObtenidos" unique_id=1795465560]
+[node name="ListaObjetos" type="VBoxContainer" parent="HUDInventario/PanelObjetosObtenidos" unique_id=903767518]
 layout_mode = 2
 
-[node name="SantuarioCheckpoint" type="Area3D" parent="." unique_id=1145168136]
+[node name="SantuarioCheckpoint" type="Area3D" parent="." unique_id=1201643129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
 script = ExtResource("7_4ut1j")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SantuarioCheckpoint" unique_id=356230784]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SantuarioCheckpoint" unique_id=88068812]
 shape = SubResource("SphereShape3D_4ut1j")
 
-[node name="Guardianes" type="Node3D" parent="." unique_id=244061562]
+[node name="Guardianes" type="Node3D" parent="." unique_id=64845194]
 
-[node name="Guardian1" parent="Guardianes" unique_id=2010731475 instance=ExtResource("8_q7ad5")]
+[node name="Guardian1" parent="Guardianes" unique_id=1707877991 instance=ExtResource("8_q7ad5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 27)
 
-[node name="Guardian2" parent="Guardianes" unique_id=2075037303 instance=ExtResource("8_q7ad5")]
+[node name="Guardian2" parent="Guardianes" unique_id=1737034425 instance=ExtResource("8_q7ad5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -2)
 
-[node name="Guardian3" parent="Guardianes" unique_id=1100180862 instance=ExtResource("8_q7ad5")]
+[node name="Guardian3" parent="Guardianes" unique_id=75424687 instance=ExtResource("8_q7ad5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, -15)
 
-[node name="CipitioLegendario" parent="." unique_id=1947435142 instance=ExtResource("9_0nubu")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -35)
+[node name="CipitioLegendario" parent="." unique_id=514480612 instance=ExtResource("9_0nubu")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -35)
+probabilidad_tecomate = 1.0

@@ -1497,7 +1497,16 @@ func actualizar_recuperacion_cadejo(_delta: float) -> void:
             DatosJugador.avisar_evento("Agotamiento terminado. El Cadejo necesita recuperar 50% de vida.", "info")
 
 
+# Solo el Tecomate normal puede invocar al Cadejo Blanco.
+func tecomate_normal_equipado() -> bool:
+    return DatosJugador.obtener_tecomate_equipado() == DatosJugador.ID_TECOMATE_ESPIRITUS
+
 func alternar_cadejo_blanco_prueba() -> void:
+
+    if not tecomate_normal_equipado():
+        print("CADEJO BLANCO: solo el Tecomate de los Espíritus normal permite invocarlo.")
+        DatosJugador.avisar_evento("Equipa el Tecomate de los Espíritus normal para invocar al Cadejo Blanco.", "info")
+        return
 
     if is_instance_valid(cadejo_blanco_activo):
 
@@ -1523,7 +1532,7 @@ func alternar_cadejo_blanco_prueba() -> void:
 
         return
 
-    if not DatosJugador.tecomate_esta_equipado():
+    if not tecomate_normal_equipado():
 
         print("CADEJO BLANCO: equipa primero el Tecomate de los Espíritus.")
 
@@ -1563,7 +1572,7 @@ func invocar_cadejo_blanco() -> void:
 
         return
 
-    if not DatosJugador.tecomate_esta_equipado():
+    if not tecomate_normal_equipado():
 
         return
 
@@ -1631,7 +1640,7 @@ func retirar_cadejo_blanco() -> void:
 
 func al_actualizar_companero(id_companero: String) -> void:
 
-    if id_companero == "cadejo_blanco" and DatosJugador.tecomate_esta_equipado():
+    if id_companero == "cadejo_blanco" and tecomate_normal_equipado():
 
         invocar_cadejo_blanco()
 
@@ -1641,7 +1650,7 @@ func al_actualizar_companero(id_companero: String) -> void:
 
 func al_actualizar_tecomate() -> void:
 
-    if not DatosJugador.tecomate_esta_equipado():
+    if not tecomate_normal_equipado():
 
         retirar_cadejo_blanco()
 
