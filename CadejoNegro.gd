@@ -2034,11 +2034,12 @@ func morir() -> void:
 
     print("==============================")
 
-    # De momento NO damos materiales de purificación.
+    # Captura garantizada si el Tecomate Legendario está equipado.
+    # DatosJugador valida el equipamiento, evita duplicados y guarda la captura.
+    if is_instance_valid(heroe):
+        DatosJugador.capturar_cadejo_negro()
 
-    # Primero probaremos el boss.
-
-    # Después conectaremos aquí el ritual.
+    # Los materiales y rituales de purificación se implementarán después.
 
     if (
 

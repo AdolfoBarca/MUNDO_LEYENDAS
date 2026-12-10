@@ -6,6 +6,7 @@ signal carta_desbloqueada(id_carta: String)
 signal equipamiento_actualizado
 signal tecomate_actualizado
 signal companero_actualizado(id_companero: String)
+signal captura_cadejo_negro_actualizada
 signal progreso_cadejo_actualizado(nivel: int, xp: int, guardado: bool)
 const COSTO_CENIZA_CIPITIO: int = 100
 const ID_CARTA_CENIZA: String = "carta_ceniza_cipitio"
@@ -102,6 +103,9 @@ var tecomate_equipado: bool = false # Compatibilidad con scripts y partidas ante
 var id_tecomate_equipado: String = ""
 var companeros_desbloqueados: Dictionary = {}
 var companero_activo: String = ""
+# Captura independiente del desbloqueo para invocación.
+var cadejo_negro_capturado: bool = false
+var corrupcion_cadejo_negro: int = 100
 # Progreso del Cadejo Blanco guardado de forma independiente en disco.
 const NIVEL_MAXIMO_CADEJO: int = 100
 var nivel_cadejo_blanco: int = 1
@@ -279,6 +283,21 @@ func desequipar_tecomate() -> bool:
     guardar_inventario_equipamiento()
     return true
 
+func capturar_cadejo_negro() -> bool:
+    if not _inventario_cargado or cadejo_negro_capturado:
+        return false
+    if obtener_tecomate_equipado() != ID_TECOMATE_LEGENDARIO:
+        return false
+    cadejo_negro_capturado = true
+    corrupcion_cadejo_negro = 100
+    if not guardar_inventario_equipamiento():
+        cadejo_negro_capturado = false
+        return false
+    captura_cadejo_negro_actualizada.emit()
+    avisar_evento("¡Espíritu del Cadejo Negro capturado! Corrupción: 100%", "exito")
+    print("CADEJO NEGRO CAPTURADO | CORRUPCIÓN: 100%")
+    return true
+
 func companero_esta_desbloqueado(id_companero: String) -> bool:
     return bool(companeros_desbloqueados.get(id_companero, false))
 func desbloquear_companero(id_companero: String) -> bool:
@@ -361,9 +380,9 @@ func cargar_cofres() -> void:
 
 const ARCHIVO_INVENTARIO: String = "user://inventario_equipamiento.save"
 var _inventario_cargado: bool = false
-func guardar_inventario_equipamiento() -> void:
+func guardar_inventario_equipamiento() -> bool:
     if not _inventario_cargado:
-        return
+        return false
     var datos: Dictionary = {
         "version": 1,
         "inventario": inventario.duplicate(true),
@@ -374,15 +393,22 @@ func guardar_inventario_equipamiento() -> void:
         "cartas_por_guantes": cartas_por_guantes.duplicate(true),
         "tecomate_equipado": tecomate_equipado,
         "id_tecomate_equipado": obtener_tecomate_equipado(),
-        "companeros_desbloqueados": companeros_desbloqueados.duplicate(true)
+        "companeros_desbloqueados": companeros_desbloqueados.duplicate(true),
+        "cadejo_negro_capturado": cadejo_negro_capturado,
+        "corrupcion_cadejo_negro": corrupcion_cadejo_negro
     }
     var archivo: FileAccess = FileAccess.open(ARCHIVO_INVENTARIO, FileAccess.WRITE)
     if archivo == null:
         push_error("No se pudo guardar el inventario: " + str(FileAccess.get_open_error()))
-        return
+        return false
     archivo.store_var(datos)
+    var error_guardado: Error = archivo.get_error()
     archivo.close()
+    if error_guardado != OK:
+        push_error("Error al escribir inventario: " + str(error_guardado))
+        return false
     print("INVENTARIO Y EQUIPAMIENTO GUARDADOS")
+    return true
 func cargar_inventario_equipamiento() -> void:
     if not FileAccess.file_exists(ARCHIVO_INVENTARIO):
         print("INVENTARIO: primera partida sin guardado anterior")
@@ -437,6 +463,8 @@ func cargar_inventario_equipamiento() -> void:
         tecomate_equipado = false
     if datos.get("companeros_desbloqueados") is Dictionary:
         companeros_desbloqueados = datos["companeros_desbloqueados"].duplicate(true)
+    cadejo_negro_capturado = bool(datos.get("cadejo_negro_capturado", false))
+    corrupcion_cadejo_negro = clampi(int(datos.get("corrupcion_cadejo_negro", 100)), 0, 100) if cadejo_negro_capturado else 100
     # Una invocación activa no se reanuda automáticamente al cargar.
     companero_activo = ""
     # Sincroniza metadatos antiguos con el catálogo nuevo sin tocar cantidades.
